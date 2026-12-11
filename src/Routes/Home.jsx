@@ -17,7 +17,7 @@ const lines = [
   "Machine Learning Engineer",
   "Software Developer",
   "Professional Prompt Whisperer",
-  "Bug Creator & Whisperer",
+  "Bug Creator & Fixer",
   "us-east-1 Outage Witness",
 ];
 
