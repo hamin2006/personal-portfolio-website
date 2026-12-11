@@ -17,10 +17,10 @@ function Home() {
     () => [
       " ",
       "Machine Learning Engineer",
-      "AI Engineer",
       "Software Developer",
-      "Cloud Solutions Architect",
-      "Innovative Problem Solver",
+      "Professional Prompt Whisperer",
+      "Bug Creator & Whisperer",
+      "us-east-1 Outage Witness",
     ],
     [],
   );
