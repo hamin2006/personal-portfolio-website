@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { ArrowDown } from "lucide-react";
 import { motion } from "framer-motion";
 import {
@@ -11,19 +11,61 @@ import {
 import "../css/Home.css";
 import Footer from "../Components/Footer";
 import Navbar from "../Components/Navbar";
+
+const lines = [
+  " ",
+  "Machine Learning Engineer",
+  "Software Developer",
+  "Professional Prompt Whisperer",
+  "Bug Creator & Whisperer",
+  "us-east-1 Outage Witness",
+];
+
+const ease = [0.22, 1, 0.36, 1];
+
+// Own component so each keystroke re-renders only this line, not the whole page.
+function TypedTitle() {
+  const [currentLine, setCurrentLine] = useState("");
+  const [index, setIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [charIndex, setCharIndex] = useState(0);
+  const [speed, setSpeed] = useState(100);
+
+  useEffect(() => {
+    const typeTimeout = setTimeout(() => {
+      const currentTitle = lines[index];
+      if (!isDeleting) {
+        setCurrentLine(currentTitle.substring(0, charIndex + 1));
+        setCharIndex((prev) => prev + 1);
+
+        if (charIndex + 1 === currentTitle.length) {
+          setIsDeleting(true);
+          setSpeed(1600); // hold the finished title
+        } else {
+          setSpeed(75);
+        }
+      } else {
+        setCurrentLine(currentTitle.substring(0, charIndex - 1));
+        setCharIndex((prev) => prev - 1);
+
+        if (charIndex - 1 === 0) {
+          setIsDeleting(false);
+          setIndex((prev) => (prev + 1) % lines.length);
+          setSpeed(300);
+        } else {
+          setSpeed(40);
+        }
+      }
+    }, speed);
+
+    return () => clearTimeout(typeTimeout);
+  }, [charIndex, isDeleting, speed, index]);
+
+  return <span className="gold-text">{currentLine}</span>;
+}
+
 function Home() {
   document.title = "Harsh Amin | Home";
-  const lines = useMemo(
-    () => [
-      " ",
-      "Machine Learning Engineer",
-      "Software Developer",
-      "Professional Prompt Whisperer",
-      "Bug Creator & Whisperer",
-      "us-east-1 Outage Witness",
-    ],
-    [],
-  );
 
   const languages = [
     { name: "JavaScript", color: "rgba(255, 223, 0, 0.03)" },
@@ -75,50 +117,11 @@ function Home() {
     "SQLAlchemy",
     "Linux/Unix",
   ];
-  const [currentLine, setCurrentLine] = useState("");
-  const [index, setIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [charIndex, setCharIndex] = useState(0);
-  const [speed, setSpeed] = useState(100); // Typing/Deleting speed
   const About = useRef(null);
 
   const scrollDown = () => {
     About.current?.scrollIntoView({ behavior: "smooth" });
   };
-
-  useEffect(() => {
-    const typeTimeout = setTimeout(() => {
-      const currentTitle = lines[index];
-      if (!isDeleting) {
-        // Typing
-        setCurrentLine(currentTitle.substring(0, charIndex + 1));
-        setCharIndex((prev) => prev + 1);
-
-        if (charIndex + 1 === currentTitle.length) {
-          // Pause before deleting
-          setIsDeleting(true);
-          setSpeed(1000);
-        } else {
-          setSpeed(75);
-        }
-      } else {
-        // Deleting
-        setCurrentLine(currentTitle.substring(0, charIndex - 1));
-        setCharIndex((prev) => prev - 1);
-
-        if (charIndex - 1 === 0) {
-          // Move to next title
-          setIsDeleting(false);
-          setIndex((prev) => (prev + 1) % lines.length); // Loop through titles
-          setSpeed(200);
-        } else {
-          setSpeed(75);
-        }
-      }
-    }, speed);
-
-    return () => clearTimeout(typeTimeout); // Clean up timeout
-  }, [charIndex, isDeleting, speed, index, lines]);
 
   return (
     <div className="home-wrapper min-h-screen flex flex-col flex-grow">
@@ -127,20 +130,20 @@ function Home() {
         <div className="textWrap text-center sm:text-left mt-[20vh] sm:mt-[25vh] md:mt-[30vh] text-[#333] w-full sm:w-auto sm:ml-[5vw] md:ml-[7vw]">
           <motion.div
             className="hamin font-semibold text-[3rem] sm:text-[4rem] md:text-[5rem] lg:text-[7rem] text-[#062930]"
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.9, ease }}
           >
             Hi I'm <span className="gold-text">Harsh Amin</span>
           </motion.div>
           <motion.h2
             className="text-[2rem] sm:text-[2rem] md:text-[3rem] lg:text-[4rem] tracking-[0.5px] sm:tracking-[1px] font-extrabold text-[#062930]"
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.45, duration: 0.9, ease }}
           >
-            I'm a <span className="gold-text">{currentLine}</span>
-            <div className="cursor h-[30px] sm:h-[30px] md:h-[40px] lg:h-[50px]"></div>
+            I'm a <TypedTitle />
+            <span className="cursor h-[30px] sm:h-[30px] md:h-[40px] lg:h-[50px]"></span>
           </motion.h2>
         </div>
 

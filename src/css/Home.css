@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css?family=Raleway:700,900');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
 * {
     margin: 0;
     padding: 0;
@@ -6,7 +6,11 @@
   }
   
   .home-wrapper {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .hamin, .home-wrapper h2 {
+    font-family: 'Playfair Display', serif;
   }
   
   .textWrap {
@@ -25,12 +29,24 @@
     text-shadow: 0 6px 20px rgba(0,0,0,.14);
   }
 
+  /* em-sized repeating tile: gradient stays put while the title types, and scales with font size */
   .gold-text {
-    background: linear-gradient(45deg, #b88a4a, #f2c14d, #ffcc00, #f5a623);
-    -webkit-background-clip: text; /* Make the gradient apply to text */
-    background-clip: text; /* Same for non-webkit browsers */
-    color: transparent; 
-    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(90deg, #8a6a2f, #d4a64a, #f6e27a, #d4a64a, #8a6a2f) 0 0 / 8em 100% repeat-x;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    text-shadow: none; /* text-shadow muddies clipped gradients; drop-shadow follows the glyphs instead */
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.18));
+    animation: shimmer 6s linear infinite;
+  }
+
+  @keyframes shimmer {
+    to { background-position: 8em 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gold-text { animation: none; }
   }
   
   @media (max-width: 768px) {
@@ -46,7 +62,7 @@
   .cursor {
     display: inline-block;
     width: 3px; 
-    background-color: black;
+    background-color: #8a6a2f;
     margin-left: 5px;
     animation: blink 1s steps(1) infinite;
   }
